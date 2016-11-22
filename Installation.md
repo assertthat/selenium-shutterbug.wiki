@@ -1,4 +1,3 @@
-# Installation
 
 The project is available in [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Ca%3A%22selenium-shutterbug%22)
 
