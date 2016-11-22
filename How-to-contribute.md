@@ -23,4 +23,18 @@ If you have not configured Git already, its right time to do it, by specifying y
 ```
 Please read this before writing commit message:
 
-[http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html]
+http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
+###Step 4: Rebase
+
+Use ```git rebase``` (not ```git merge``) to sync your work from time to time.
+```
+% git fetch upstream
+% git rebase upstream/master
+```
+###Step 5: Push
+```
+% git push origin my-feature-branch
+```
+Go to https://github.com/yourusername/selenium-shutterbug and press the **Pull Request** and fill out the form.
+
+You PR will be reviewed ASAP and integrated to master.
