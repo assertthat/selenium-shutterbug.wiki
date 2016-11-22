@@ -7,3 +7,17 @@ Fork the project [on Github](https://github.com/assertthat/selenium-shutterbug) 
 % cd selenium-shutterbug
 % git remote add upstream https://github.com/assertthat/selenium-shutterbug.git
 ```
+### Step 2: Branch
+
+Create a feature branch and start improving:
+```
+% git checkout -b my-feature-branch
+HEAD-based development is prefered, which means all changes are applied directly on top of master.
+```
+###Step 3: Commit
+
+If you have not configured Git already, its right time to do it, by specifying your name and email:
+```
+% git config --global user.name 'Your Name'
+% git config --global user.email 'name@example.com'
+```
