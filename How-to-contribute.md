@@ -21,3 +21,6 @@ If you have not configured Git already, its right time to do it, by specifying y
 % git config --global user.name 'Your Name'
 % git config --global user.email 'name@example.com'
 ```
+Please read this before writing commit message:
+
+[http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html]
