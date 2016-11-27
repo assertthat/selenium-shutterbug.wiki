@@ -7,7 +7,7 @@ Below are some basic examples of usage:
 ```
   Shutterbug.shootPage(driver).save("C:\\testing\\screenshots\\");
 ```
-- Take screenshot and scroll in both directions:
+- Take screenshot and scroll in both directions (Will make full page screenshot in Chrome):
 ```
   Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS).save();
 ```
