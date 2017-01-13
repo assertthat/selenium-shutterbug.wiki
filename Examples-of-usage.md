@@ -19,6 +19,14 @@ Below are some basic examples of usage:
 ```
   Shutterbug.shootPage(driver).equals(otherImage,0.1);
 ```
+- Compare screenshot taken with the expected one with specified deviation rate and create new image with differences highlighted:
+```
+  Shutterbug.shootPage(driver).equalsWithDiff(otherImage,pathToNewImage,0.1);
+```
+- Compare screenshot taken with the expected one and create new image with differences highlighted:
+```
+  Shutterbug.shootPage(driver).equalsWithDiff(otherImage,pathToNewImage);
+```
 - Take screenshot and save thumbnail as well (with specified resize ratio):
 ```
   Shutterbug.shootPage(driver).withThumbnail(0.4).save();
