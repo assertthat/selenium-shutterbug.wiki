@@ -11,7 +11,7 @@ Below are some basic examples of usage:
 ```
   Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS).save();
 ```
-- Take screenshot and scroll in both directions (Will make full page screenshot in Chrome) and use devicePixelRatio - for retina displays:
+- Take screenshot and scroll in both directions with half a second scrolling timeout (Will make full page screenshot in Chrome) and use devicePixelRatio - for retina displays:
 ```
   Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS,500,true).save();
 ```
