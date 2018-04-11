@@ -14,7 +14,7 @@ Create a feature branch and start improving:
 % git checkout -b my-feature-branch
 ```
 HEAD-based development is prefered, which means all changes are applied directly on top of master.
-###Step 3: Commit
+### Step 3: Commit
 
 If you have not configured Git already, its right time to do it, by specifying your name and email:
 ```
@@ -24,14 +24,14 @@ If you have not configured Git already, its right time to do it, by specifying y
 Please read this before writing commit message:
 
 http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
-###Step 4: Rebase
+### Step 4: Rebase
 
 Use ```git rebase``` (not ```git merge``) to sync your work from time to time.
 ```
 % git fetch upstream
 % git rebase upstream/master
 ```
-###Step 5: Push
+### Step 5: Push
 ```
 % git push origin my-feature-branch
 ```
