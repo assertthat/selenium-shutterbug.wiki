@@ -15,6 +15,10 @@ Below are some basic examples of usage:
 ```
   Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS,500,true).save();
 ```
+- Take screenshot of the whole page using Chrome DevTools. This is applicable for Chrome only. Use this one instead of  ScrollStrategy.BOTH_DIRECTIONS if page has sticky header or any other sticky elements. 
+```
+  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE_CHROME,true).save();
+```
 - Take screenshot of specified WebElement only:
 ```
   Shutterbug.shootElement(driver, element).save();
