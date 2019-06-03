@@ -9,15 +9,15 @@ Below are some basic examples of usage:
 ```
 - Take screenshot and scroll in both directions (Will make full page screenshot in Chrome):
 ```
-  Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS).save();
+  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE).save();
 ```
 - Take screenshot and scroll in both directions with half a second scrolling timeout (Will make full page screenshot in Chrome) and use devicePixelRatio - for retina displays:
 ```
-  Shutterbug.shootPage(driver, ScrollStrategy.BOTH_DIRECTIONS,500,true).save();
+  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE,500,true).save();
 ```
-- Take screenshot of the whole page using Chrome DevTools. This is applicable for Chrome only. Use this one instead of  ScrollStrategy.BOTH_DIRECTIONS if page has sticky header or any other sticky elements. 
+- Take screenshot of the whole page using Chrome DevTools. This is applicable for Chrome only. Use this one instead of  ScrollStrategy.WHOLE_PAGE if page has sticky header or any other sticky elements. 
 ```
-  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE_CHROME,true).save();
+  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE,true).save();
 ```
 - Take screenshot of specified WebElement only:
 ```
