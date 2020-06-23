@@ -7,6 +7,10 @@ Below are some basic examples of usage:
 ```
   Shutterbug.shootPage(driver).save("C:\\testing\\screenshots\\");
 ```
+- Wait for condition before taking screenshot:
+```
+   Shutterbug.wait(visibilityOfElementLocated(By.id("someId")), 5).shootPage(driver, ScrollStrategy.WHOLE_PAGE).save();
+```
 - Take screenshot and scroll in both directions (Will make full page screenshot in Chrome):
 ```
   Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE).save();
