@@ -1,50 +1,79 @@
-Below are some basic examples of usage:
+### Page screenshots
 - Take screenshot and save to default location (./screenshots/):
-```
+```java
   Shutterbug.shootPage(driver).save();
 ```
 - Take screenshot and specify location to save to:
-```
+```java
   Shutterbug.shootPage(driver).save("C:\\testing\\screenshots\\");
 ```
 - Wait for condition before taking screenshot:
-```
-   Shutterbug.wait(visibilityOfElementLocated(By.id("someId")), 5).shootPage(driver, ScrollStrategy.WHOLE_PAGE).save();
+```java
+   Shutterbug.wait(visibilityOfElementLocated(By.id("someId")), 5).shootPage(driver, Capture.FULL).save();
 ```
 - Take screenshot and scroll in both directions (Will make full page screenshot in Chrome):
-```
-  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE).save();
+```java
+  Shutterbug.shootPage(driver, Capture.FULL_SCROLL).save();
 ```
 - Take screenshot and scroll in both directions with half a second scrolling timeout (Will make full page screenshot in Chrome) and use devicePixelRatio - for retina displays:
-```
-  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE,500,true).save();
+```java
+  Shutterbug.shootPage(driver, Capture.FULL_SCROLL ,500,true).save();
 ```
 - Take screenshot of the whole page using Chrome DevTools. This is applicable for Chrome only. Use this one instead of  ScrollStrategy.WHOLE_PAGE if page has sticky header or any other sticky elements. 
+```java
+  Shutterbug.shootPage(driver, Capture.FULL,true).save();
 ```
-  Shutterbug.shootPage(driver, ScrollStrategy.WHOLE_PAGE,true).save();
-```
+### WebElement screenshots
+
 - Take screenshot of specified WebElement only:
-```
+```java
   Shutterbug.shootElement(driver, element).save();
 ```
+
+### Screenshots comparison
+
 - Compare screenshot taken with the expected one with specified deviation rate:
-```
+```java
   Shutterbug.shootPage(driver).equals(otherImage,0.1);
 ```
 - Compare screenshot taken with the expected one with specified deviation rate and create new image with differences highlighted:
-```
+```java
   Shutterbug.shootPage(driver).equalsWithDiff(otherImage,pathToNewImage,0.1);
 ```
 - Compare screenshot taken with the expected one and create new image with differences highlighted:
-```
+```java
   Shutterbug.shootPage(driver).equalsWithDiff(otherImage,pathToNewImage);
 ```
+
+### Screenshots Thumbnails
 - Take screenshot and save thumbnail as well (with specified resize ratio):
-```
+```java
   Shutterbug.shootPage(driver).withThumbnail(0.4).save();
 ```
-To demonstrate how it all can be pieced together the example follows:
+
+### Frame screenshots
+- Take screenshot of scrollable frame locatable by supplied `frameID`:
+```java
+Shutterbug.shootFrame(driver, "frameID", Capture.FULL_SCROLL).save();
 ```
+
+- Take screenshot of scrollable frame web element:
+```java
+Shutterbug.shootFrame(driver, frameWebElement, Capture.FULL_SCROLL).save();
+```
+
+### Scrollable WebElements  screenshots
+
+
+- Take screenshot of scrollable web element. Horizontal capture only:
+```java
+Shutterbug.shootElement(driver, webElement, Capture.HORIZONTAL_SCROLL).save();
+```
+
+### Operations chaining
+
+To demonstrate how it all can be pieced together the example follows:
+```java
     System.setProperty("webdriver.chrome.driver", "your path to  chromedriver.exe");
         WebDriver driver = new ChromeDriver();
         driver.get("https://www.google.com/imghp");
@@ -66,3 +95,16 @@ To demonstrate how it all can be pieced together the example follows:
                 .save("C:\\testing\\screenshots\\");
         driver.quit();
 ```
+### Available capture types
+
+ `VIEWPORT` - capture visible part of the viewport only
+ 
+ `FULL` - full page screenshot using devtools
+ 
+ `FULL_SCROLL` - full page/element/frame screenshot using scroll & stitch method
+ 
+ `VERTICAL_SCROLL` - vertical scroll page/element/frame screenshot using scroll
+  & stitch method
+  
+ `HORIZONTAL_SCROLL` - horizontal scroll page/element/frame screenshot using
+  scroll & stitch method
