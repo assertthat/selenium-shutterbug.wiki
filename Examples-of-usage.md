@@ -54,11 +54,13 @@
 ### Frame screenshots
 - Take screenshot of scrollable frame locatable by supplied `frameID`:
 ```java
+driver.switchTo().defaultContent();
 Shutterbug.shootFrame(driver, "frameID", CaptureElement.FULL_SCROLL).save();
 ```
 
 - Take screenshot of scrollable frame web element:
 ```java
+driver.switchTo().defaultContent();
 Shutterbug.shootFrame(driver, frameWebElement, CaptureElement.FULL_SCROLL).save();
 ```
 
